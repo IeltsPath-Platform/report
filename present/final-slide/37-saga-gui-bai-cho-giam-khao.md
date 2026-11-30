@@ -1,4 +1,4 @@
-# Slide 33 – Saga có bù trừ: gửi bài cho giám khảo
+# Slide 37 – Saga có bù trừ: gửi bài cho giám khảo
 
 Thời lượng gợi ý: khoảng 1 phút 30 giây.
 

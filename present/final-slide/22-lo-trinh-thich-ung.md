@@ -8,7 +8,7 @@ Như ở phần bối cảnh, học viên có thể cùng mục tiêu nhưng kh�
 
 ## Giải pháp đang dùng: vòng thích ứng
 
-Nhóm em xây một vòng gồm bốn bước. Các swimlane tiếp theo là chi tiết của từng bước, số slide được ghi ở cuối mỗi ô.
+Nhóm em xây một vòng gồm bốn bước. Các luật của vòng này, như mức đạt 70% hay số lần trượt bài ôn, nhóm đã trao đổi và được trung tâm IELTS Space đồng ý. Bốn slide tiếp theo giải thích hệ thống đo chỗ yếu thế nào, sau đó các swimlane là chi tiết của từng bước. Số slide được ghi ở cuối mỗi ô.
 
 **Bước 1, học và luyện tập.** Học viên đạt từ 70% thì xong bài học và phần luyện tập.
 
@@ -28,4 +28,4 @@ Dải màu vàng phía dưới: nếu học viên trượt bài ôn đủ 4 lầ
 
 ## Chuyển slide
 
-Bây giờ em xin đi vào chi tiết, bắt đầu từ luồng luyện tập sau bài học.
+Trước khi vào các luồng cụ thể, em xin giải thích hệ thống đo chỗ yếu thế nào, bắt đầu từ cách tính điểm của mỗi điểm kiến thức.

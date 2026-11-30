@@ -1,4 +1,4 @@
-# Slide 27 – Swimlane · Kiểm tra kiến thức nền
+# Slide 31 – Swimlane · Kiểm tra kiến thức nền
 
 Thời lượng gợi ý: khoảng 1 phút.
 

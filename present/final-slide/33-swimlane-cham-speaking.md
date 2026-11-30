@@ -1,4 +1,4 @@
-# Slide 29 – Swimlane · Chấm Speaking
+# Slide 33 – Swimlane · Chấm Speaking
 
 Thời lượng gợi ý: khoảng 1 phút.
 

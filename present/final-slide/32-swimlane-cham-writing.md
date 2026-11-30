@@ -1,4 +1,4 @@
-# Slide 28 – Swimlane · Chấm Writing
+# Slide 32 – Swimlane · Chấm Writing
 
 Thời lượng gợi ý: khoảng 1 phút.
 

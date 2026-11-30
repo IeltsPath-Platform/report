@@ -1,4 +1,4 @@
-# Slide 34 – Kế hoạch kiểm thử
+# Slide 38 – Kế hoạch kiểm thử
 
 Thời lượng gợi ý: khoảng 1 phút 30 giây.
 

@@ -1,4 +1,4 @@
-# Slide 25 – Swimlane · Ôn kỹ năng yếu
+# Slide 29 – Swimlane · Ôn kỹ năng yếu
 
 Thời lượng gợi ý: khoảng 1 phút.
 

@@ -1,4 +1,4 @@
-# Slide 30 – Kiến trúc deployment
+# Slide 34 – Kiến trúc deployment
 
 Thời lượng gợi ý: khoảng 1 phút 30 giây.
 
