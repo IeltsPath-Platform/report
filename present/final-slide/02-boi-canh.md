@@ -8,6 +8,8 @@ IELTS Space là trung tâm luyện thi IELTS tại Hà Nội, dạy theo lớp c
 
 Ngoài giờ lớp, học viên tự ôn, nhưng không có công cụ nào khớp với nội dung trung tâm đang dạy.
 
+Bối cảnh và các tình huống dưới đây nhóm em tổng hợp qua các buổi trao đổi trực tiếp với trung tâm.
+
 ## Ba tình huống
 
 Nhóm em thấy có ba tình huống.

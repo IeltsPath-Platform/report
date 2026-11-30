@@ -33,3 +33,11 @@ Sau này, khi mô hình kinh doanh thay đổi, nhóm em sẽ phát triển phi�
 ## Chuyển slide
 
 Vì là kênh quảng bá và luyện tập, IELTSPath có vị trí riêng so với lớp luyện thi của trung tâm. Em xin trình bày phần định vị ở slide tiếp theo.
+
+## Nếu hội đồng hỏi
+
+**Vì sao sản phẩm không đặt ưu tiên vào việc chiếm thị trường?**
+Vì IELTSPath sinh ra để quảng bá cho trung tâm, giúp trung tâm tiếp cận nhiều người dùng hơn và tăng giới thiệu. Thước đo thành công là có thêm người biết đến trung tâm và được đội sales tư vấn, chứ không phải doanh thu của phần mềm. Khi mô hình kinh doanh thay đổi, phiên bản 2 mới tách riêng và tính chi phí cho việc luyện thi.
+
+**Đã có mã thì có phải là bán phần mềm không?**
+Không. Mã chủ yếu được cấp cho học viên của trung tâm, hoặc tặng qua sự kiện. Mã giúp trung tâm kiểm soát chi phí máy chủ, AI chấm bài và người chấm, chứ không phải nguồn thu chính.

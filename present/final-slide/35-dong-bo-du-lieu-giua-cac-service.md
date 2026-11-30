@@ -1,4 +1,4 @@
-# Slide 31 – Đồng bộ dữ liệu giữa các service
+# Slide 35 – Đồng bộ dữ liệu giữa các service
 
 Thời lượng gợi ý: khoảng 1 phút 30 giây.
 

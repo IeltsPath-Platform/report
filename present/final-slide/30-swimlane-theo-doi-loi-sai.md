@@ -1,4 +1,4 @@
-# Slide 26 – Swimlane · Theo dõi lỗi sai
+# Slide 30 – Swimlane · Theo dõi lỗi sai
 
 Thời lượng gợi ý: khoảng 1 phút.
 

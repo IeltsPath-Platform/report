@@ -1,4 +1,4 @@
-# Slide 24 – Swimlane · Bài kiểm tra topic
+# Slide 28 – Swimlane · Bài kiểm tra topic
 
 Thời lượng gợi ý: khoảng 1 phút.
 

@@ -1,4 +1,4 @@
-# Slide 23 – Swimlane · Luyện tập sau bài học
+# Slide 27 – Swimlane · Luyện tập sau bài học
 
 Thời lượng gợi ý: khoảng 1 phút.
 

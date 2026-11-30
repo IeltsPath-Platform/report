@@ -1,4 +1,4 @@
-# Slide 32 – Nghiệp vụ đi qua nhiều service: Saga
+# Slide 36 – Nghiệp vụ đi qua nhiều service: Saga
 
 Thời lượng gợi ý: khoảng 1 phút 30 giây.
 
