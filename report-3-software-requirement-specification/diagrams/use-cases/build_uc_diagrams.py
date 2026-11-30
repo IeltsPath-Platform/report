@@ -11,11 +11,13 @@ from xml.sax.saxutils import escape
 
 INK, LINE, PAPER = '#1f2937', '#374151', '#ffffff'
 OVAL_FILL, OVAL_BORDER = '#dbeafe', '#3b6ea8'
+BOUNDARY_FILL = '#f2f7ff'  # lighter than the ovals so they still stand out
+SYSTEM_NAME = 'IELTSPath System'
 ACTOR_COLOUR = '#1f4e79'
-EXT_FILL, EXT_BORDER = '#f3f4f6', '#6b7280'
+EXT_BORDER = '#6b7280'
 FONT = 15
-COL_X = [380, 740, 1100]
-ROW_H = 70
+COL_X = [380, 860, 1340]  # wide gaps so the dashed «include»/«extend» arrows show beside their labels
+ROW_H = 84
 RX, RY = 150, 26
 TOP = 74
 
@@ -37,7 +39,7 @@ DIAGRAMS = [
         'name': 'uc-02-learner-account', 'title': 'Use cases for Learner: account, points and plans',
         'caption': 'Figure 4.2 — Use cases of the Learner: account, points and plans',
         'actors': [('Learner', None)],
-        'externals': [('Supabase Storage', ['profile'], 0), ('Firebase Cloud Messaging', ['notifs'], 4), ('Email Service', ['prefs'], 5)],
+        'externals': [('Supabase Storage', ['profile'], 0), ('Firebase Cloud Messaging', ['notifs'], 3.5), ('Email Service', ['prefs'], 6)],
         'ucs': {
             'profile': ('Edit Profile', 0, 0), 'goal': ('Set Learning Goal', 0, 1), 'password': ('Change Password', 0, 2),
             'signout': ('Sign Out', 0, 3), 'notifs': ('View Notifications', 0, 4),
@@ -51,7 +53,8 @@ DIAGRAMS = [
         'name': 'uc-03-learner-learning-path', 'title': 'Use cases for Learner: placement test and learning path',
         'caption': 'Figure 4.3 — Use cases of the Learner: placement test and learning path',
         'actors': [('Learner', None)],
-        'externals': [('LLM Provider', ['essay'], 5), ('Azure Speech', ['prec'], 1), ('Supabase Storage', ['prec'], 2)],
+        # Placement Speaking is graded by Azure Speech (transcript, pronunciation) and the LLM (criteria, band).
+        'externals': [('LLM Provider', ['prec', 'essay'], 5), ('Azure Speech', ['prec'], 0), ('Supabase Storage', ['prec'], 2.5)],
         'ucs': {
             'pstart': ('Start Placement Test', 0, 0), 'ptake': ('Take Placement Test', 0, 1),
             'prec': ('Record Placement Speaking', 1, 1), 'pres': ('View Placement Result', 0, 2),
@@ -59,21 +62,23 @@ DIAGRAMS = [
             'topics': ('View Topics of a Course', 0, 4), 'study': ('Study a Lesson', 0, 5),
             'answer': ('Answer Lesson Exercises', 1, 5), 'essay': ('Write Essay in a Lesson', 2, 5),
             'hearts': ('Refill Hearts with Points', 2, 6), 'practise': ('Practise a Lesson', 0, 6),
-            'ttest': ('Take Topic Test', 0, 7), 'tres': ('View Topic Test Result', 1, 7),
-            'final': ('Take Course Final Test', 0, 8), 'review': ('Review a Weak Skill', 0, 9),
-            'prereq': ('Take Prerequisite Check', 1, 9), 'basket': ('Use Review Basket', 0, 10),
-            'tree': ('View Knowledge Tree', 0, 11), 'overview': ('View Overview and Achievements', 0, 12),
+            # The topic test result is its own use case: it may wait for an examiner, so the test does not include it.
+            'ttest': ('Take Topic Test', 0, 7), 'tres': ('View Topic Test Result', 0, 8),
+            'final': ('Take Course Final Test', 0, 9), 'review': ('Review a Weak Skill', 0, 10),
+            'prereq': ('Take Prerequisite Check', 1, 10), 'basket': ('Use Review Basket', 0, 11),
+            'tree': ('View Knowledge Tree', 0, 12), 'overview': ('View Overview and Achievements', 0, 13),
         },
         'actor_links': [None],
-        'relations': [('ptake', 'prec', 'extend', True), ('courses', 'unlock', 'extend', True), ('study', 'answer', 'include'),
-                      ('essay', 'answer', 'extend'), ('hearts', 'answer', 'extend'), ('ttest', 'tres', 'include'),
+        'relations': [('prec', 'ptake', 'extend'), ('unlock', 'courses', 'extend'), ('study', 'answer', 'include'),
+                      ('essay', 'answer', 'extend'), ('hearts', 'answer', 'extend'),
                       ('prereq', 'review', 'extend'), ('basket', 'review', 'include')],
     },
     {
         'name': 'uc-04-learner-practice-grading', 'title': 'Use cases for Learner: practice tests and grading',
         'caption': 'Figure 4.4 — Use cases of the Learner: practice tests and grading',
         'actors': [('Learner', None)],
-        'externals': [('LLM Provider', ['write'], 4), ('Azure Speech', ['speak'], 7), ('Supabase Storage', ['record'], 8.5)],
+        # Speaking is graded by Azure Speech (transcript, pronunciation) and the LLM (criteria, band).
+        'externals': [('LLM Provider', ['write', 'speak'], 4), ('Azure Speech', ['speak'], 6.5), ('Supabase Storage', ['record'], 9)],
         'ucs': {
             'browse': ('Browse Practice Tests', 0, 0), 'reading': ('Take Reading Practice', 0, 1),
             'listening': ('Take Listening Practice', 0, 2), 'attempt': ('Review Practice Attempt', 1, 1.5),
@@ -82,18 +87,20 @@ DIAGRAMS = [
             'request': ('Request Examiner Review of Essay', 1, 6), 'speak': ('Submit Speaking for Grading', 0, 7),
             'record': ('Record Speaking Answers', 1, 8), 'sresult': ('View Speaking Result', 0, 8),
             'job': ('Track Grading Job', 0, 9), 'subs': ('View Submission History', 0, 10),
-            'mock': ('Take Mock Test', 0, 11), 'mockres': ('View Mock Test Result', 1, 11),
+            # Viewing a mock test result is its own goal of the learner, so it is not an extension of taking the test.
+            'mock': ('Take Mock Test', 0, 11), 'mockres': ('View Mock Test Result', 0, 12),
         },
         'actor_links': [None],
-        'relations': [('attempt', 'reading', 'extend'), ('attempt', 'listening', 'extend'), ('write', 'wresult', 'include'),
-                      ('rewrite', 'wresult', 'extend'), ('request', 'wresult', 'extend'), ('speak', 'record', 'include'),
-                      ('mockres', 'mock', 'extend')],
+        # Write Essay shows the band itself when grading succeeds; View Writing Result is the learner opening a result
+        # later, so the two are separate use cases with no include between them.
+        'relations': [('attempt', 'reading', 'extend'), ('attempt', 'listening', 'extend'),
+                      ('rewrite', 'wresult', 'extend'), ('request', 'wresult', 'extend'), ('speak', 'record', 'include')],
     },
     {
         'name': 'uc-05-learner-vocabulary', 'title': 'Use cases for Learner: vocabulary, flashcards and video',
         'caption': 'Figure 4.5 — Use cases of the Learner: vocabulary, flashcards and video',
         'actors': [('Learner', None)],
-        'externals': [('YouTube', ['dictate'], 7)],
+        'externals': [('YouTube', ['dictate'], 6)],
         'ucs': {
             'browse': ('Browse Vocabulary', 0, 0), 'word': ('View Word Detail', 1, 0), 'set': ('Study Vocabulary Set', 0, 1),
             'map': ('View Vocabulary Map', 0, 2), 'save': ('Save Word to Notebook', 0, 3), 'notebook': ('Review Notebook', 0, 4),
@@ -183,6 +190,30 @@ def ellipse_edge(cx, cy, tx, ty):
     return cx + dx * scale, cy + dy * scale
 
 
+def crosses_oval(points, ucs, skip):
+    """True when the polyline passes through an oval other than `skip`."""
+    for (x1, y1), (x2, y2) in zip(points, points[1:]):
+        for step in range(1, 60):
+            t = step / 60
+            x, y = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
+            for uc in ucs.values():
+                if uc is not skip and ((x - uc['cx']) / RX) ** 2 + ((y - uc['cy']) / RY) ** 2 < 1:
+                    return True
+    return False
+
+
+def external_route(target, external, ucs, boundary_right):
+    """Points of the line from a use case to an external actor. A straight line that would cut through another oval
+    runs level to just outside the system boundary, goes straight up or down there, then level into the actor's hand,
+    so it crosses neither an oval nor the actor's label."""
+    start, end = (target['cx'] + RX, target['cy']), (external['x'] - 22, external['y'] - 4)
+    if not crosses_oval([start, end], ucs, target):
+        return [start, end]
+    bend_x = boundary_right + 40
+    bent = [start, (bend_x, target['cy']), (bend_x, end[1]), end]
+    return bent if not crosses_oval(bent, ucs, target) else [start, end]
+
+
 def wrap(label, limit=30):
     if len(label) <= limit:
         return [label]
@@ -225,31 +256,51 @@ def svg_text(x, y, value, size=FONT, weight=400, anchor='middle', colour=INK, st
             f'{escape(value)}</text>')
 
 
-def figure_actor(x, y, name):
-    head = f'<circle cx="{x}" cy="{y - 30}" r="11" fill="{PAPER}" stroke="{ACTOR_COLOUR}" stroke-width="2"/>'
+def stick_figure(x, y, colour):
+    head = f'<circle cx="{x}" cy="{y - 30}" r="11" fill="{PAPER}" stroke="{colour}" stroke-width="2"/>'
     body = (f'<path d="M{x} {y - 19}V{y + 10}M{x - 20} {y - 8}H{x + 20}M{x} {y + 10}L{x - 16} {y + 34}M{x} {y + 10}L{x + 16} {y + 34}" '
-            f'fill="none" stroke="{ACTOR_COLOUR}" stroke-width="2" stroke-linecap="round"/>')
-    return head + body + svg_text(x, y + 58, name, 15, 700)
+            f'fill="none" stroke="{colour}" stroke-width="2" stroke-linecap="round"/>')
+    return head + body
+
+
+def figure_actor(x, y, name):
+    return stick_figure(x, y, ACTOR_COLOUR) + svg_text(x, y + 58, name, 15, 700)
+
+
+def figure_external(x, y, name):
+    """A secondary actor that is another system: a stick figure with the «external system» stereotype above its name."""
+    parts = [stick_figure(x, y, EXT_BORDER), svg_text(x, y + 56, '«external system»', 13, 400, 'middle', LINE, ' font-style="italic"')]
+    for number, line in enumerate(wrap(name, 16)):
+        parts.append(svg_text(x, y + 75 + number * 16, line, 14, 700))
+    return ''.join(parts)
 
 
 def write_html(diagram, ucs, actors, externals, width, height, boundary_right):
     parts = [f'<defs><marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">'
              f'<path d="M1 1L9 5L1 9" fill="none" stroke="{LINE}" stroke-width="1.6"/></marker></defs>']
-    parts.append(f'<rect x="170" y="14" width="{boundary_right - 170}" height="{height - 28}" rx="6" fill="none" stroke="{LINE}" stroke-width="1.8"/>')
-    parts.append(svg_text(186, 42, 'IELTSPath', 17, 700, 'start'))
+    parts.append(f'<rect x="170" y="14" width="{boundary_right - 170}" height="{height - 28}" rx="6" fill="{BOUNDARY_FILL}" stroke="{LINE}" stroke-width="1.8"/>')
+    parts.append(svg_text(186, 42, SYSTEM_NAME, 17, 700, 'start'))
     for actor in actors:
         for target in actor['targets']:
             x1, y1 = actor['x'] + 22, actor['y'] - 4
             x2, y2 = target['cx'] - RX, target['cy']  # leftmost point, so no line crosses a neighbouring oval
-            parts.append(f'<line x1="{x1}" y1="{y1:g}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{LINE}" stroke-width="1.4"/>')
+            parts.append(f'<line x1="{x1}" y1="{y1:g}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{LINE}" stroke-width="1.4" marker-end="url(#open)"/>')
     for external in externals:
         for target in external['targets']:
-            x1, y1 = external['x'] - 70, external['y']
-            x2, y2 = target['cx'] + RX, target['cy']
-            parts.append(f'<line x1="{x1}" y1="{y1:g}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{LINE}" stroke-width="1.4"/>')
+            # The use case calls the external system, so the arrow points from the oval to the external actor.
+            points = ' '.join(f'{x:.1f},{y:.1f}' for x, y in external_route(target, external, ucs, boundary_right))
+            parts.append(f'<polyline points="{points}" fill="none" stroke="{LINE}" stroke-width="1.4" marker-end="url(#open)"/>')
     for relation in diagram['relations']:
         source, target, kind = relation[:3]
         a, b = ucs[source], ucs[target]
+        if abs(a['cx'] - b['cx']) < 5:
+            # Two ovals in the same column sit too close for a straight arrow: bend it out to the right so it shows.
+            d = 1 if b['cy'] > a['cy'] else -1
+            sx, sy = a['cx'] + 0.7 * RX, a['cy'] + d * 0.71 * RY
+            ex, ey = b['cx'] + 0.7 * RX, b['cy'] - d * 0.71 * RY
+            parts.append(f'<path d="M{sx:.1f} {sy:.1f}C{sx + 60:.1f} {sy:.1f} {ex + 60:.1f} {ey:.1f} {ex:.1f} {ey:.1f}" fill="none" '
+                         f'stroke="{LINE}" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#open)"/>')
+            continue
         x1, y1 = ellipse_edge(a['cx'], a['cy'], b['cx'], b['cy'])
         x2, y2 = ellipse_edge(b['cx'], b['cy'], a['cx'], a['cy'])
         parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{LINE}" stroke-width="1.4" '
@@ -258,10 +309,10 @@ def write_html(diagram, ucs, actors, externals, width, height, boundary_right):
         source, target, kind = relation[:3]
         a, b = ucs[source], ucs[target]
         mx, my = (a['cx'] + b['cx']) / 2, (a['cy'] + b['cy']) / 2
-        if abs(a['cx'] - b['cx']) < 5:  # a vertical line: put the label beside it, clear of both ovals
-            mx += 100
+        if abs(a['cx'] - b['cx']) < 5:  # the bent arrow of a same-column pair: put the label just right of the bend
+            mx = a['cx'] + 0.7 * RX + 90
         text = f'«{kind}»'
-        parts.append(f'<rect x="{mx - 36:.1f}" y="{my - 10:.1f}" width="72" height="20" fill="{PAPER}"/>')
+        parts.append(f'<rect x="{mx - 36:.1f}" y="{my - 10:.1f}" width="72" height="20" fill="{BOUNDARY_FILL}"/>')
         parts.append(svg_text(mx, my + 5, text, 13, 400, 'middle', LINE, ' font-style="italic"'))
     for uc in ucs.values():
         parts.append(f'<ellipse cx="{uc["cx"]}" cy="{uc["cy"]:g}" rx="{RX}" ry="{RY}" fill="{OVAL_FILL}" stroke="{OVAL_BORDER}" stroke-width="1.8"/>')
@@ -272,10 +323,7 @@ def write_html(diagram, ucs, actors, externals, width, height, boundary_right):
     for actor in actors:
         parts.append(figure_actor(actor['x'], actor['y'], actor['name']))
     for external in externals:
-        x, y = external['x'], external['y']
-        parts.append(f'<rect x="{x - 70}" y="{y - 24}" width="140" height="48" rx="3" fill="{EXT_FILL}" stroke="{EXT_BORDER}" stroke-width="1.6"/>')
-        for number, line in enumerate(wrap(external['name'], 16)):
-            parts.append(svg_text(x, y + 5 + (number - (len(wrap(external['name'], 16)) - 1) / 2) * 16, line, 14, 700))
+        parts.append(figure_external(external['x'], external['y'], external['name']))
     name = diagram['name']
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" width="{width:g}" height="{height:g}" '
            f'role="img" aria-labelledby="{name}-title" font-family="Segoe UI, Arial, sans-serif">'
@@ -287,7 +335,7 @@ def write_html(diagram, ucs, actors, externals, width, height, boundary_right):
 
 
 def write_drawio(diagram, ucs, actors, externals, width, height, boundary_right):
-    cells = [f'<mxCell id="boundary" value="IELTSPath" style="rounded=0;html=1;fillColor=none;strokeColor={LINE};strokeWidth=2;'
+    cells = [f'<mxCell id="boundary" value="{SYSTEM_NAME}" style="rounded=0;html=1;fillColor={BOUNDARY_FILL};strokeColor={LINE};strokeWidth=2;'
              f'verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontStyle=1;fontSize=17;fontColor={INK};" vertex="1" parent="1">'
              f'<mxGeometry x="170" y="14" width="{boundary_right - 170}" height="{height - 28}" as="geometry"/></mxCell>']
     for uc in ucs.values():
@@ -300,19 +348,25 @@ def write_drawio(diagram, ucs, actors, externals, width, height, boundary_right)
                      f'html=1;outlineConnect=0;strokeColor={ACTOR_COLOUR};strokeWidth=2;fontStyle=1;fontSize=15;fontColor={INK};" vertex="1" parent="1">'
                      f'<mxGeometry x="{actor["x"] - 20}" y="{actor["y"] - 40:g}" width="40" height="76" as="geometry"/></mxCell>')
         for number, target in enumerate(actor['targets']):
-            cells.append(f'<mxCell id="link{index}-{number}" style="endArrow=none;html=1;strokeColor={LINE};strokeWidth=1.4;" edge="1" parent="1" '
+            cells.append(f'<mxCell id="link{index}-{number}" style="endArrow=open;endFill=0;html=1;strokeColor={LINE};strokeWidth=1.4;" edge="1" parent="1" '
                          f'source="{actor_id}" target="{target["key"]}"><mxGeometry relative="1" as="geometry"/></mxCell>'.replace('strokeWidth=1.4;"', 'strokeWidth=1.4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"'))
     for index, external in enumerate(externals):
-        cells.append(f'<mxCell id="ext{index}" value="{escape(external["name"])}" style="rounded=0;html=1;whiteSpace=wrap;fillColor={EXT_FILL};'
-                     f'strokeColor={EXT_BORDER};strokeWidth=1.6;fontStyle=1;fontSize=14;fontColor={INK};" vertex="1" parent="1">'
-                     f'<mxGeometry x="{external["x"] - 70}" y="{external["y"] - 24:g}" width="140" height="48" as="geometry"/></mxCell>')
+        label = escape(f'<i>«external system»</i><br><b>{escape(external["name"])}</b>')
+        cells.append(f'<mxCell id="ext{index}" value="{label}" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;'
+                     f'html=1;outlineConnect=0;strokeColor={EXT_BORDER};strokeWidth=2;fontSize=14;fontColor={INK};" vertex="1" parent="1">'
+                     f'<mxGeometry x="{external["x"] - 20}" y="{external["y"] - 40:g}" width="40" height="76" as="geometry"/></mxCell>')
         for number, target in enumerate(external['targets']):
-            cells.append(f'<mxCell id="extlink{index}-{number}" style="endArrow=none;html=1;strokeColor={LINE};strokeWidth=1.4;" edge="1" parent="1" '
-                         f'source="ext{index}" target="{target["key"]}"><mxGeometry relative="1" as="geometry"/></mxCell>'.replace('strokeWidth=1.4;"', 'strokeWidth=1.4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;"'))
+            bends = external_route(target, external, ucs, boundary_right)[1:-1]
+            waypoints = ''.join(f'<mxPoint x="{x:g}" y="{y:g}"/>' for x, y in bends)
+            geometry = (f'<mxGeometry relative="1" as="geometry"><Array as="points">{waypoints}</Array></mxGeometry>' if bends
+                        else '<mxGeometry relative="1" as="geometry"/>')
+            cells.append(f'<mxCell id="extlink{index}-{number}" style="endArrow=open;endFill=0;html=1;strokeColor={LINE};strokeWidth=1.4;'
+                         f'exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" '
+                         f'source="{target["key"]}" target="ext{index}">{geometry}</mxCell>')
     for index, relation in enumerate(diagram['relations']):
         source, target, kind = relation[:3]
         cells.append(f'<mxCell id="rel{index}" value="&lt;&lt;{kind}&gt;&gt;" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor={LINE};'
-                     f'strokeWidth=1.4;fontStyle=2;fontSize=13;fontColor={LINE};labelBackgroundColor={PAPER};" edge="1" parent="1" '
+                     f'strokeWidth=1.4;fontStyle=2;fontSize=13;fontColor={LINE};labelBackgroundColor={BOUNDARY_FILL};" edge="1" parent="1" '
                      f'source="{source}" target="{target}"><mxGeometry relative="1" as="geometry"/></mxCell>')
     xml = (f'<mxfile host="app.diagrams.net"><diagram id="{diagram["name"]}" name="{escape(diagram["title"])}">'
            f'<mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageWidth="{width:g}" pageHeight="{height:g}" '
