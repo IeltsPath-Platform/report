@@ -4,27 +4,25 @@ Thời lượng gợi ý: khoảng 1 phút.
 
 ## Mở đầu
 
-Đây là luồng ôn kỹ năng yếu. Hai bên tham gia là học viên và hệ thống IELTSPath. Luồng bắt đầu khi hệ thống yêu cầu học viên ôn một kỹ năng còn yếu.
+Đây là luồng bài ôn ở slide 25, vẽ dưới dạng swimlane. Hai bên tham gia là học viên và hệ thống IELTSPath. Luồng bắt đầu khi hệ thống yêu cầu học viên ôn một điểm còn yếu.
 
 ## Luồng chính
 
-Hệ thống tải bài ôn, rồi kiểm tra còn câu hỏi mới để ôn không. Nếu còn, học viên trả lời các câu hỏi ôn.
-
-Nếu học viên đạt từ 70% trở lên, bài ôn được đánh dấu là xong.
+Hệ thống tải bài ôn, rồi kiểm tra còn câu hỏi mới để ôn không. Nếu còn, học viên trả lời các câu hỏi ôn. Đạt từ 70% thì bài ôn xong.
 
 ## Các trường hợp ngoại lệ
 
-- Nếu không tải được bài ôn, hệ thống báo lỗi và học viên có thể thử lại sau.
-- Nếu hết câu hỏi mới, hệ thống bỏ qua bài ôn. Nếu bài ôn đó là bắt buộc, hệ thống chuyển sang kiểm tra kiến thức nền.
-- Nếu dưới 70%, hệ thống xét số lần trượt:
-  - Trượt đủ bốn lần: hệ thống cho học viên đi tiếp, bài ôn chuyển thành không bắt buộc.
-  - Trượt lần thứ hai: hệ thống kiểm tra kiến thức nền mà điểm này dựa vào. Phần kiểm tra này học viên có thể dừng sau một câu.
-  - Các lần trượt khác: học viên đọc lại lý thuyết và trả lời một câu kiểm tra nhanh.
+- Không tải được bài ôn: hệ thống báo lỗi, học viên thử lại sau.
+- Hết câu hỏi mới: hệ thống bỏ qua bài ôn. Nếu bài ôn là bắt buộc, hệ thống chuyển sang kiểm tra kiến thức nền.
+- Dưới 70%: hệ thống xét số lần trượt.
+  - Trượt đủ bốn lần: cho học viên đi tiếp, bài ôn chuyển thành không bắt buộc.
+  - Trượt lần thứ hai: kiểm tra kiến thức nền mà điểm này dựa vào, như slide 26. Học viên làm xong ít nhất một bài kiểm tra nhỏ thì được bỏ qua các bài còn lại.
+  - Các lần trượt khác: học viên đọc lại lý thuyết. Bên dưới có vài câu hỏi nhanh tùy chọn, không tính điểm.
 
-  Sau hai nhánh cuối, học viên quay lại làm bài ôn với câu hỏi mới.
+  Sau hai nhánh cuối, học viên quay lại làm bài ôn với bộ câu hỏi mới.
 
 Mốc bốn lần trượt là để học viên không bị kẹt mãi ở một bài ôn.
 
 ## Chuyển slide
 
-Vậy hệ thống dựa vào đâu để biết học viên yếu ở điểm nào? Câu trả lời nằm ở luồng theo dõi lỗi sai, ở slide tiếp theo.
+Ngoài mức nắm vững, hệ thống còn theo dõi từng lỗi sai cụ thể của học viên, em xin trình bày ở slide tiếp theo.

@@ -18,12 +18,17 @@ Sau đó hệ thống xét ba điều theo thứ tự:
 
 Nếu cả ba đều có, hệ thống gợi ý học viên ôn điểm kiến thức đó. Gợi ý này không chặn việc học.
 
-Khi học viên mở bài ôn, hệ thống chọn trước bộ câu hỏi nhắm vào lỗi yếu nhất của học viên. Học viên làm bài ôn theo luồng ôn kỹ năng yếu ở slide trước.
+Khi học viên mở bài ôn, hệ thống chọn trước bộ câu hỏi nhắm vào lỗi yếu nhất của học viên.
 
 ## Các trường hợp ngoại lệ
 
-Nếu chưa đủ bằng chứng, lỗi chưa phải ưu tiên, hoặc chưa có bài học và câu hỏi mới cho lỗi đó, thì hệ thống chỉ ghi nhận và chưa gợi ý gì.
+Nếu chưa đủ bằng chứng, lỗi chưa phải ưu tiên, hoặc chưa có bài học và câu hỏi mới cho lỗi đó, hệ thống chỉ ghi nhận và chưa gợi ý gì.
 
 ## Chuyển slide
 
-Ở luồng ôn kỹ năng yếu, khi học viên trượt nhiều lần, hệ thống chuyển sang kiểm tra kiến thức nền. Em xin trình bày luồng đó ở slide tiếp theo.
+Tiếp theo là hai luồng chấm bài bằng AI, bắt đầu với Writing.
+
+## Nếu hội đồng hỏi
+
+**Lỗi sai này khác mức nắm vững thế nào?**
+Mức nắm vững cho biết học viên yếu ở KP nào. Theo dõi lỗi sai đi sâu hơn: trong KP đó, học viên hay mắc lỗi cụ thể nào. Bằng chứng từ bẫy lỗi cũng được tính vào mức nắm vững, với trọng số gốc 0,3.
