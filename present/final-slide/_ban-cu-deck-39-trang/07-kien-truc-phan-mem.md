@@ -43,7 +43,7 @@ Dưới cùng là phần lưu dữ liệu:
 
 Cột bên phải là 7 dịch vụ bên ngoài. Backend gọi 6 dịch vụ qua HTTPS.
 
-Riêng YouTube thì khác: web và app phát video bằng trình phát nhúng, backend chỉ lưu mã video. Vì vậy mũi tên tới YouTube đi thẳng từ phía người dùng.
+Riêng YouTube thì khác: ứng dụng web phát video bằng trình phát nhúng (phần luyện nghe chép chính tả), backend chỉ lưu mã video. Vì vậy mũi tên tới YouTube đi thẳng từ ứng dụng web.
 
 ## Chuyển slide
 
